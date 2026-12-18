@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프리랜서 종합소득세·3.3% 환급 계산기 — 단순·기준경비율·부가세 간이 비교 (2026)</title>
+<meta name="description" content="2025년 귀속(2026년 5월 신고) 국세청 경비율 고시로 프리랜서·사업자의 종합소득세를 계산합니다. 업종별 단순경비율(4,000만 원 초과분 초과율)·기준경비율(2.8배 상한), 인적공제, 국민연금 공제, 표준세액공제를 반영해 기납부 3.3%와 비교한 환급·추가 납부액을 보여 주고, 간이과세(부가가치율 15~40%)와 일반과세 부가세를 비교합니다.">
+<meta name="keywords" content="프리랜서 종합소득세 계산기,3.3% 환급 계산,단순경비율,기준경비율,2025년 귀속 경비율,인적공제,프리랜서 부가세,간이과세 부가가치율,일반과세 비교,940909,940926,종합소득세 환급">
+<meta name="author" content="프리랜서·사업자 세금 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.com/freelancer-tax-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 40l10-10 7 7 13-13' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프리랜서·사업자 세금 계산기">
+<meta property="og:title" content="프리랜서 종합소득세·3.3% 환급·부가세 계산기">
+<meta property="og:description" content="단순·기준경비율과 인적공제로 3.3% 환급액을 계산하고, 간이과세와 일반과세 부가세를 비교합니다.">
+<meta property="og:image" content="https://yunhaer.com/freelancer-tax-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="프리랜서 종합소득세·3.3% 환급·부가세 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.com/freelancer-tax-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="프리랜서 종합소득세·3.3% 환급·부가세 계산기">
+<meta name="twitter:description" content="단순·기준경비율과 인적공제로 3.3% 환급액을 계산하고, 간이과세와 일반과세 부가세를 비교합니다.">
+<meta name="twitter:image" content="https://yunhaer.com/freelancer-tax-calc/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "프리랜서·사업자 종합소득세·3.3% 환급·부가세 계산기",
+      "url": "https://yunhaer.com/freelancer-tax-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "2025년 귀속(2026년 5월 신고) 국세청 경비율 고시로 프리랜서·사업자의 종합소득세를 계산합니다. 업종별 단순경비율(4,000만 원 초과분 초과율)·기준경비율(2.8배 상한), 인적공제, 국민연금 공제, 표준세액공제를 반영해 기납부 3.3%와 비교한 환급·추가 납부액을 보여 주고, 간이과세(부가가치율 15~40%)와 일반과세 부가세를 비교합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "2025년 귀속 인적용역(940) 경비율 39개 업종 수록",
+        "단순경비율 4,000만 원 초과분 초과율과 기준경비율 2.8배 상한",
+        "인적공제·국민연금 보험료 공제·표준세액공제 반영",
+        "기납부 3.3%(소득세 3% + 지방세 0.3%)와 비교한 환급·추가 납부",
+        "간이과세(업종별 부가가치율 15~40%) vs 일반과세 부가세 비교",
+        "수입 구간별 환급·추가 납부액 비교표",
+        "매출 규모별 간이과세·일반과세 납부세액 비교표"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "3.3%를 뗐는데 왜 추가로 세금을 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3.3%는 경비와 공제를 반영하지 않고 수입 전체에 매긴 금액입니다. 종합소득세는 수입에서 필요경비와 인적공제를 뺀 과세표준에 6~45% 세율을 곱하므로, 수입이 커지면 실제 세율이 3.3%보다 높아져 차액을 추가 납부하게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단순경비율과 기준경비율은 어떻게 정해지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신규 사업자이거나 직전 연도 수입이 3,600만 원 미만이면서 해당 연도 수입이 7,500만 원 미만이면 단순경비율, 그 외에는 기준경비율입니다. 직전 연도 수입이 7,500만 원 이상이면 복식부기 의무 대상입니다. 정확한 적용 경비율은 홈택스 신고도움서비스에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가세를 얼마 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공급대가(부가세 포함 매출) × 업종별 부가가치율(15~40%) × 10%에서 매입 공급대가의 0.5%와 카드·현금영수증 발행세액공제를 뺀 금액입니다. 공제가 세액을 넘어도 환급되지 않고, 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제됩니다(신고는 해야 함)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세 대상은 누구인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직전 연도 공급대가가 1억 400만 원 미만인 개인사업자입니다(부동산임대업·과세유흥장소는 4,800만 원 미만). 매출이 기준을 넘으면 일반과세자로 전환됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인적공제는 얼마나 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본인 150만 원, 부양가족 1명당 150만 원입니다. 사업소득만 있는 경우 본인이 낸 국민연금보험료 전액을 소득공제하고, 다른 세액공제가 없으면 표준세액공제 7만 원을 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 발행세액공제는 얼마까지 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세자가 카드·현금영수증 발행분에 대해 공제율(1.3%, 2026년 말까지)을 곱해 연 1,000만 원 한도로 받습니다. 발행 금액을 넣으면 자동 반영됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "yunhaer 도구 모음",
+          "item": "https://yunhaer.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "프리랜서·사업자 세금 계산기",
+          "item": "https://yunhaer.com/freelancer-tax-calc/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f4f6fb;
+    --bg-grad-1:#e8efff;
+    --bg-grad-2:#f7f9fd;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+    --text:#0f172a;
+    --text-soft:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-soft:#eaf1ff;
+    --up:#dc2626;
+    --down:#2563eb;
+    --ok:#059669;
+    --ok-soft:#e7f7f0;
+    --warn:#b45309;
+    --warn-soft:#fff5e6;
+    --danger:#dc2626;
+    --danger-soft:#fdecec;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 28px -12px rgba(15,23,42,.18);
+    --radius:18px;
+    --field:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080e1a;
+      --bg-grad-1:#0e1a30;
+      --bg-grad-2:#080e1a;
+      --card:#111b2e;
+      --card-soft:#0d1626;
+      --text:#e8eefb;
+      --text-soft:#c8d4e8;
+      --muted:#94a7c4;
+      --border:#233149;
+      --border-strong:#33455f;
+      --primary:#60a5fa;
+      --primary-dark:#3b82f6;
+      --primary-soft:#152540;
+      --up:#f87171;
+      --down:#60a5fa;
+      --ok:#34d399;
+      --ok-soft:#0f2b22;
+      --warn:#fbbf24;
+      --warn-soft:#2a2110;
+      --danger:#f87171;
+      --danger-soft:#2a1414;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+      --field:#0c1524;
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 50% -260px, var(--bg-grad-1) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg-grad-2), var(--bg) 320px);
+    color:var(--text);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--primary); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 16px; }
+
+  /* ── 헤더 ── */
+  .site-header{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+  .brand{ display:flex; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:1.02rem; letter-spacing:-.02em; }
+  .brand:hover{ text-decoration:none; }
+  .brand .mark{
+    width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(140deg,var(--primary),var(--primary-dark)); color:#fff; font-size:15px;
+  }
+  .header-note{ font-size:.8rem; color:var(--muted); white-space:nowrap; }
+  @media (max-width:520px){ .header-note{ display:none; } }
+
+  /* ── 히어로 ── */
+  .hero{ padding:34px 0 10px; text-align:center; }
+  .hero h1{
+    margin:0 0 10px; font-size:clamp(1.45rem, 4.6vw, 2.15rem); line-height:1.32;
+    letter-spacing:-.035em; font-weight:800;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(95deg,var(--primary),#7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{ margin:0 auto; max-width:660px; color:var(--muted); font-size:.95rem; }
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px; list-style:none; padding:0; }
+  .badges li{
+    font-size:.76rem; font-weight:600; color:var(--text-soft);
+    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 10px;
+  }
+
+  /* ── 광고 자리 ── */
+  .ad-slot{
+    margin:20px 0; min-height:96px; display:flex; flex-direction:column; gap:2px;
+    align-items:center; justify-content:center; text-align:center;
+    border:1px dashed var(--border-strong); border-radius:14px;
+    background:var(--card-soft); color:var(--muted);
+  }
+  .ad-slot span{ font-size:.82rem; font-weight:700; opacity:.75; }
+  .ad-slot small{ font-size:.7rem; opacity:.6; }
+  .ad-slot--inline{ min-height:250px; }
+  @media (max-width:640px){ .ad-slot--inline{ min-height:200px; } }
+
+  /* ── 탭 ── */
+  .tabs{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:6px; box-shadow:var(--shadow); margin:22px 0 18px;
+  }
+  .tabs--2{ grid-template-columns:repeat(2,1fr); }
+  .tabs button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    color:var(--muted); background:transparent; border-radius:11px; padding:12px 6px;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; line-height:1.4;
+    letter-spacing:-.02em;
+  }
+  .tabs button small{ font-size:.7rem; font-weight:500; opacity:.75; line-height:1.3; display:block; }
+  .tabs button:hover{ color:var(--text); background:var(--card-soft); }
+  .tabs button[aria-selected="true"]{
+    color:#fff; background:linear-gradient(140deg,var(--primary),var(--primary-dark));
+    box-shadow:0 8px 20px -10px var(--primary);
+  }
+  .tabs button[aria-selected="true"] small{ opacity:.9; }
+
+  /* ── 카드 & 레이아웃 ── */
+  .panel{ display:none; }
+  .panel.is-active{ display:block; animation:fade .22s ease both; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .calc{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:16px; align-items:start; }
+  @media (max-width:880px){ .calc{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .card--result{ position:sticky; top:72px; }
+  @media (max-width:880px){ .card--result{ position:static; } }
+  .card h2{ margin:0 0 4px; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; }
+  .card h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px;
+    background:var(--primary-soft); color:var(--primary); font-size:.76rem; margin-right:7px;
+    vertical-align:2px;
+  }
+  .card .sub{ margin:0 0 16px; font-size:.82rem; color:var(--muted); }
+
+  /* ── 입력 필드 ── */
+  .fields{ display:grid; gap:12px; }
+  .fields--2{ grid-template-columns:1fr 1fr; }
+  .fields--3{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:520px){ .fields--2,.fields--3{ grid-template-columns:1fr; } }
+  .field{ display:block; }
+  .field > .field-label{
+    display:flex; align-items:center; gap:5px; margin-bottom:6px;
+    font-size:.82rem; font-weight:700; color:var(--text-soft);
+  }
+  .field .hint{ font-size:.72rem; font-weight:500; color:var(--muted); }
+  .input-wrap{ position:relative; display:flex; align-items:center; }
+  .input-wrap input{
+    width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px;
+    padding:12px 40px 12px 13px; transition:border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .input-wrap input:hover{ border-color:var(--border-strong); }
+  .input-wrap input:focus{
+    outline:none; border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  .input-wrap .unit{
+    position:absolute; right:13px; font-size:.82rem; font-weight:700; color:var(--muted);
+    pointer-events:none;
+  }
+  .input-wrap input:disabled{ background:var(--card-soft); color:var(--muted); }
+  .input-wrap input[type="date"]{ padding-right:12px; font-size:.92rem; }
+  input[type="text"].plain, textarea{
+    width:100%; font:inherit; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:11px 13px;
+  }
+  textarea{ resize:vertical; min-height:76px; line-height:1.6; }
+  input[type="text"].plain:focus, textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+  select{
+    width:100%; font:inherit; font-weight:700; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:12px 13px;
+    appearance:none; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+
+  /* ── 세그먼트 ── */
+  .segment{ display:inline-flex; background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:3px; gap:3px; flex-wrap:wrap; }
+  .segment button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-size:.8rem; font-weight:700;
+    color:var(--muted); background:transparent; padding:7px 12px; border-radius:8px; white-space:nowrap;
+  }
+  .segment button[aria-pressed="true"]{ background:var(--card); color:var(--primary); box-shadow:0 1px 3px rgba(15,23,42,.14); }
+  @media (prefers-color-scheme: dark){ .segment button[aria-pressed="true"]{ background:var(--primary-soft); } }
+  .seg-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; margin-bottom:14px; }
+  .seg-row .seg-label{ font-size:.8rem; font-weight:700; color:var(--muted); }
+
+  /* ── 체크박스 ── */
+  .check{
+    display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:12px; background:var(--field); cursor:pointer; font-size:.85rem; font-weight:600; color:var(--text-soft);
+  }
+  .check input{ appearance:none; width:18px; height:18px; flex:0 0 18px; margin:2px 0 0; border:1.5px solid var(--border-strong);
+    border-radius:6px; background:var(--card); cursor:pointer; display:grid; place-items:center; transition:all .15s ease; }
+  .check input:checked{ background:var(--primary); border-color:var(--primary); }
+  .check input:checked::after{ content:""; width:9px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); }
+  .check:has(input:checked){ border-color:color-mix(in srgb,var(--primary) 45%, var(--border)); background:var(--primary-soft); }
+  .check small{ display:block; font-size:.74rem; font-weight:500; color:var(--muted); margin-top:2px; }
+
+  .btn{
+    appearance:none; cursor:pointer; font:inherit; font-weight:700; font-size:.86rem;
+    border-radius:11px; padding:11px 15px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text-soft); transition:all .15s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:hover{ border-color:var(--border-strong); background:var(--card-soft); color:var(--text); }
+  .btn--dashed{ border-style:dashed; width:100%; margin-top:10px; color:var(--primary); border-color:color-mix(in srgb,var(--primary) 38%, var(--border)); }
+  .btn--primary{ background:linear-gradient(140deg,var(--primary),var(--primary-dark)); border-color:transparent; color:#fff; }
+  .btn--primary:hover{ filter:brightness(1.06); color:#fff; }
+  .btn--sm{ padding:8px 12px; font-size:.8rem; }
+  .btn-row{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn-row .btn{ flex:1; min-width:120px; }
+
+  /* ── 결과 ── */
+  .big{
+    background:linear-gradient(150deg, var(--primary-soft), var(--card) 62%);
+    background:linear-gradient(150deg, color-mix(in srgb,var(--primary) 12%, var(--card)), var(--card) 62%);
+    border:1px solid var(--border);
+    border:1px solid color-mix(in srgb,var(--primary) 22%, var(--border));
+    border-radius:15px; padding:16px 16px 14px; margin-bottom:14px;
+  }
+  .big .big-label{ display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:2px; }
+  .big strong{ display:block; font-size:clamp(1.6rem,6vw,2.1rem); font-weight:800; letter-spacing:-.04em; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .big .chip{
+    display:inline-block; margin-top:8px; font-size:.78rem; font-weight:800; border-radius:999px; padding:3px 10px;
+    background:var(--card); border:1px solid var(--border); color:var(--muted); font-variant-numeric:tabular-nums;
+  }
+  .rows{ display:grid; }
+  .row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:9px 0; border-bottom:1px dashed var(--border); font-size:.88rem;
+  }
+  .row:last-child{ border-bottom:0; }
+  .row dt, .row .k{ color:var(--muted); font-weight:600; }
+  .row dd, .row .v{ margin:0; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; letter-spacing:-.01em; }
+  .row--hl{ background:var(--primary-soft); margin:6px -10px; padding:11px 10px; border-radius:10px; border-bottom:0; }
+  .row--hl .k{ color:var(--primary); font-weight:800; }
+  .up{ color:var(--up) !important; }
+  .down{ color:var(--down) !important; }
+  .zero{ color:var(--muted) !important; }
+  .ok{ color:var(--ok) !important; }
+  .warn{ color:var(--warn) !important; }
+  .danger{ color:var(--danger) !important; }
+  .note{
+    margin-top:12px; font-size:.76rem; color:var(--muted);
+    background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:10px 12px;
+  }
+  .note strong{ color:var(--text-soft); }
+  .note.warn{ border-color:color-mix(in srgb,var(--warn) 34%, var(--border)); background:var(--warn-soft); color:var(--text-soft); }
+  .note.danger{ border-color:color-mix(in srgb,var(--danger) 34%, var(--border)); background:var(--danger-soft); color:var(--text-soft); }
+  .note.ok{ border-color:color-mix(in srgb,var(--ok) 34%, var(--border)); background:var(--ok-soft); color:var(--text-soft); }
+
+  /* ── 상태 배지 ── */
+  .status{
+    display:flex; align-items:center; gap:10px; border-radius:14px; padding:13px 15px; margin-bottom:14px;
+    border:1px solid var(--border); background:var(--card-soft); font-weight:800; letter-spacing:-.02em;
+  }
+  .status .dot{ width:11px; height:11px; border-radius:50%; background:var(--muted); flex:0 0 11px; }
+  .status small{ display:block; font-size:.76rem; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .status--ok{ background:var(--ok-soft); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); color:var(--ok); }
+  .status--ok .dot{ background:var(--ok); }
+  .status--warn{ background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 30%, var(--border)); color:var(--warn); }
+  .status--warn .dot{ background:var(--warn); }
+  .status--danger{ background:var(--danger-soft); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); color:var(--danger); }
+  .status--danger .dot{ background:var(--danger); }
+
+  /* ── 결과 표 ── */
+  .table-wrap{ margin-top:14px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+  table{ width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric:tabular-nums; }
+  caption{ caption-side:top; text-align:left; font-size:.76rem; font-weight:700; color:var(--muted); padding:8px 10px; background:var(--card-soft); border-bottom:1px solid var(--border); }
+  th, td{ padding:8px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
+  th{ font-size:.72rem; color:var(--muted); font-weight:700; background:var(--card-soft); }
+  th:first-child, td:first-child{ text-align:left; }
+  tr:last-child td{ border-bottom:0; }
+  tr.is-total td{ font-weight:800; background:color-mix(in srgb,var(--primary) 6%, transparent); }
+  tr.is-mark td{ background:var(--warn-soft); font-weight:800; }
+  td.wrap-cell{ white-space:normal; min-width:150px; }
+
+  /* ── 차트 ── */
+  .chart{ margin-top:14px; }
+  .chart svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .chart figcaption{ font-size:.74rem; color:var(--muted); margin-top:6px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:.74rem; color:var(--muted); }
+  .legend i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; }
+
+  /* ── 점수 게이지 ── */
+  .score{
+    display:flex; align-items:center; gap:14px; border:1px solid var(--border); border-radius:15px;
+    padding:14px 16px; background:var(--card-soft); margin-bottom:14px;
+  }
+  .score .num{ font-size:2rem; font-weight:800; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .score .num small{ font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:0; }
+  .score .meta{ flex:1; min-width:0; }
+  .score .meta b{ display:block; font-size:.86rem; }
+  .score .meta span{ font-size:.76rem; color:var(--muted); }
+  .meter{ height:8px; border-radius:999px; background:var(--border); overflow:hidden; margin-top:7px; }
+  .meter > i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--ok),var(--warn),var(--danger)); width:0; transition:width .25s ease; }
+
+  /* ── 리스크 항목 ── */
+  .items{ display:grid; gap:8px; margin-top:12px; }
+  .item{
+    border:1px solid var(--border); border-radius:12px; padding:11px 13px; background:var(--card-soft);
+    display:grid; gap:3px;
+  }
+  .item .head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .item .head b{ font-size:.85rem; letter-spacing:-.01em; }
+  .item .desc{ font-size:.76rem; color:var(--muted); }
+  .item .num{ font-size:.78rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .tag{
+    font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap;
+    background:var(--card); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag--danger{ background:var(--danger-soft); color:var(--danger); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); }
+  .tag--warn{ background:var(--warn-soft); color:var(--warn); border-color:color-mix(in srgb,var(--warn) 32%, var(--border)); }
+  .tag--ok{ background:var(--ok-soft); color:var(--ok); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); }
+
+  /* ── 프리셋 ── */
+  .presets{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px; }
+  .presets button{
+    appearance:none; cursor:pointer; font:inherit; font-size:.78rem; font-weight:700;
+    border:1.5px solid var(--border); background:var(--card); color:var(--text-soft);
+    border-radius:999px; padding:7px 12px;
+  }
+  .presets button:hover{ border-color:var(--primary); color:var(--primary); }
+
+  /* ── 모달 ── */
+  .modal{
+    position:fixed; inset:0; z-index:80; display:none; place-items:center; padding:16px;
+    background:rgba(8,14,26,.55); backdrop-filter:blur(3px);
+  }
+  .modal.is-open{ display:grid; }
+  .modal .sheet{
+    background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+    width:100%; max-width:720px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .modal .sheet header{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid var(--border); }
+  .modal .sheet header strong{ font-size:.95rem; }
+  .modal .sheet .body{ padding:16px; overflow:auto; }
+  .modal .sheet footer{ padding:12px 16px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .draft{
+    white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; line-height:1.75; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:12px; padding:16px; margin:0; color:var(--text-soft);
+  }
+
+  /* ── 안내/FAQ ── */
+  .prose{ margin-top:16px; }
+  .prose h2{ font-size:1.05rem; margin:0 0 10px; letter-spacing:-.03em; }
+  .prose h3{ font-size:.92rem; margin:18px 0 6px; }
+  .prose p, .prose li{ font-size:.87rem; color:var(--text-soft); }
+  .prose ol, .prose ul{ padding-left:20px; margin:8px 0; }
+  .prose li{ margin:4px 0; }
+  .formula{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:10px; padding:11px 13px; margin:8px 0; color:var(--text-soft);
+    overflow-x:auto; white-space:nowrap;
+  }
+  details{
+    border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0;
+    background:var(--card-soft); overflow:hidden;
+  }
+  details summary{
+    cursor:pointer; padding:12px 14px; font-size:.87rem; font-weight:700; color:var(--text);
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{ content:"+"; font-weight:800; color:var(--primary); font-size:1rem; }
+  details[open] summary::after{ content:"−"; }
+  details .body{ padding:0 14px 13px; font-size:.84rem; color:var(--text-soft); }
+  details .body p{ margin:0 0 8px; }
+
+  /* ── 푸터 ── */
+  .site-footer{
+    margin-top:28px; padding:22px 0 34px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:.78rem;
+  }
+  .site-footer .disclaimer{
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:13px 15px; margin-bottom:12px; line-height:1.65;
+  }
+  .site-footer .disclaimer strong{ color:var(--text-soft); }
+  .site-footer .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  .site-footer .links{ line-height:2; }
+  [hidden]{ display:none !important; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:99; }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+  @media print{
+    .tabs,.ad-slot,.site-header,.presets{ display:none !important; }
+    .panel{ display:block !important; }
+    body{ background:#fff; }
+    .card{ box-shadow:none; border-color:#ccc; }
+    body.printing > :not(.modal){ display:none !important; }
+    body.printing .modal{ position:static; display:block; background:#fff; padding:0; }
+    body.printing .modal .sheet{ max-height:none; max-width:100%; border:0; box-shadow:none; border-radius:0; }
+    body.printing .modal .sheet header,
+    body.printing .modal .sheet footer{ display:none !important; }
+    body.printing .modal .sheet .body{ overflow:visible; padding:0; }
+    body.printing .draft{ border:0; background:#fff; font-size:11pt; line-height:1.9; white-space:pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<style>
+  .seg-note{ font-size:.74rem; color:var(--muted); margin:-4px 0 12px; }
+  .mini-kv{ display:flex; justify-content:space-between; gap:8px; font-size:.8rem; }
+  .mini-kv b{ font-variant-numeric:tabular-nums; }
+  .rates-table td, .rates-table th{ white-space:nowrap; }
+</style>
+
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">🧑‍💻</span>프리랜서·사업자 세금 계산기</a>
+    <span class="header-note">2025년 귀속(2026년 5월 신고) 기준 · 회원가입 없음 · 서버 전송 없음</span>
+  </div>
+</header>
+
+<main class="wrap" id="calc">
+  <section class="hero">
+    <h1>프리랜서 <span class="accent">3.3% 원천징수</span>,<br>종합소득세 신고 때 얼마 돌려받을까</h1>
+    <p>연 수입금액과 업종(단순·기준경비율)을 넣으면 <strong>필요경비·인적공제·기납부 3.3%</strong>를 반영해 <strong>종합소득세 환급·추가 납부액</strong>을 계산합니다. 부가세도 <strong>간이과세</strong>(업종별 부가가치율 15~40%)와 <strong>일반과세</strong>(매출세액 − 매입세액)를 나란히 비교해 유리한 쪽을 보여 줍니다.</p>
+    <ul class="badges">
+      <li>✅ 2025년 귀속 경비율(국세청고시 제2026-14호) 39개 인적용역 업종</li>
+      <li>✅ 단순경비율 4,000만 원 초과분 초과율 적용</li>
+      <li>✅ 인적공제·국민연금 공제·표준세액공제 반영</li>
+      <li>✅ 입력값은 브라우저에서만 계산</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산 종류">
+    <button type="button" role="tab" id="tab-income" aria-controls="panel-income" aria-selected="true">🧾 종합소득세·3.3% 환급<small>단순·기준경비율</small></button>
+    <button type="button" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="false">🧮 부가세 간이 vs 일반<small>부가가치율 비교</small></button>
+    <button type="button" role="tab" id="tab-rates" aria-controls="panel-rates" aria-selected="false">📋 경비율 표·적용 기준<small>39개 업종코드</small></button>
+  </div>
+
+  <!-- ================= 패널 1: 종합소득세 ================= -->
+  <section class="panel is-active" id="panel-income" role="tabpanel" aria-labelledby="tab-income">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>수입과 업종 입력</h2>
+        <p class="sub">프리랜서(인적용역 사업소득, 업종코드 940…)가 2025년 귀속 종합소득세를 경비율로 신고하는 경우입니다.</p>
+
+        <div class="presets" id="presets-income" role="group" aria-label="예시 불러오기">
+          <button type="button" data-preset="it">IT 프리랜서 3,000만 · 신규</button>
+          <button type="button" data-preset="writer">작가 5,000만 · 직전 2,000만</button>
+          <button type="button" data-preset="teacher">강사 7,000만 · 직전 4,000만</button>
+          <button type="button" data-preset="creator">유튜버 6,000만 · 주요경비 1,500만</button>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">업종 <span class="hint">원천징수영수증·지급명세서의 업종코드</span></span>
+            <select id="sel-code">
+              <option value="940909" selected>컴퓨터프로그래머 (940909)</option>
+              <option value="940926">소프트웨어프리랜서 (940926)</option>
+              <option value="940100">작가 (940100)</option>
+              <option value="940306">1인미디어콘텐츠창작자 (940306)</option>
+              <option value="940903">재단사 및 학원강사 (940903)</option>
+              <option value="940600">자문·감독·지도료·고문료 (940600)</option>
+              <option value="940301">작곡가 (940301)</option>
+              <option value="940200">화가 및 관련예술가 (940200)</option>
+              <option value="940302">배우 등 (940302)</option>
+              <option value="940303">모델 (940303)</option>
+              <option value="940304">가수 (940304)</option>
+              <option value="940305">성악가 등 (940305)</option>
+              <option value="940500">연예보조서비스 (940500)</option>
+              <option value="940901">바둑기사 (940901)</option>
+              <option value="940902">꽃꽂이 및 요리교사 (940902)</option>
+              <option value="940904">직업운동가 (940904)</option>
+              <option value="940905">유흥접객원 및 댄서 (940905)</option>
+              <option value="940906">보험설계사 (940906)</option>
+              <option value="940907">음료품배달원 (940907)</option>
+              <option value="940908">서적 및 화장품외판원 (940908)</option>
+              <option value="940910">다단계판매원 후원수당 (940910)</option>
+              <option value="940911">기타 모집수당·채권회수수당 (940911)</option>
+              <option value="940912">개인간병인 (940912)</option>
+              <option value="940913">대리운전기사 (940913)</option>
+              <option value="940914">골프장캐디 (940914)</option>
+              <option value="940915">목욕관리사 (940915)</option>
+              <option value="940916">행사도우미 (940916)</option>
+              <option value="940917">심부름용역원 (940917)</option>
+              <option value="940918">퀵서비스배달원 (940918)</option>
+              <option value="940919">이삿짐운반원 (940919)</option>
+              <option value="940920">학습지방문강사 (940920)</option>
+              <option value="940921">교육교구방문강사 (940921)</option>
+              <option value="940922">대여제품방문점검원 (940922)</option>
+              <option value="940923">대출모집인 (940923)</option>
+              <option value="940924">신용카드회원모집인 (940924)</option>
+              <option value="940925">방과후강사 (940925)</option>
+              <option value="940927">관광통역안내사 (940927)</option>
+              <option value="940928">어린이통학버스기사 (940928)</option>
+              <option value="940929">중고자동차판매원 (940929)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">수입금액 (연, 3.3% 떼기 전) <span class="hint">지급액 합계</span></span>
+            <span class="input-wrap"><input id="in-income" data-num inputmode="numeric" value="30,000,000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">직전 연도 수입금액 <span class="hint">2024년 수입</span></span>
+            <span class="input-wrap"><input id="in-prev" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">적용 경비율</span>
+            <select id="sel-force">
+              <option value="auto" selected>자동 판정 (직전 수입·신규 여부)</option>
+              <option value="simple">단순경비율로 계산</option>
+              <option value="standard">기준경비율로 계산</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">부양가족 수 <span class="hint">본인 제외 기본공제 대상</span></span>
+            <select id="sel-dep">
+              <option value="0" selected>0명 (본인만)</option>
+              <option value="1">1명 (배우자 또는 부양가족)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명 이상</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">국민연금 연 납부액 <span class="hint">소득공제 · 선택 입력</span></span>
+            <span class="input-wrap"><input id="in-pension" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <div class="fields fields--2" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">증빙 있는 주요경비 <span class="hint">매입·임차료·인건비 · 기준경비율용</span></span>
+            <span class="input-wrap"><input id="in-major" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <label class="check" style="margin-top:12px;">
+          <input type="checkbox" id="chk-new">
+          <span>2025년에 새로 시작한 사업자 (신규)
+            <small>신규 사업자는 해당 연도 수입 7,500만 원 미만이면 단순경비율을 적용받습니다.</small>
+          </span>
+        </label>
+        <label class="check" style="margin-top:8px;">
+          <input type="checkbox" id="chk-withhold" checked>
+          <span>3.3% 원천징수된 사업소득 (소득세 3% + 지방소득세 0.3%)
+            <small>기납부액과 비교해 초과분은 환급, 부족분은 추가 납부입니다.</small>
+          </span>
+        </label>
+        <p class="seg-note">단순경비율 대상은 인적용역 기준 직전 연도 수입 3,600만 원 미만이면서 해당 연도 수입 7,500만 원 미만입니다. 경비율은 2025년 귀속 고시(국세청고시 제2026-14호) 값입니다.</p>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>종합소득세와 환급·추가납부</h2>
+        <p class="sub">소득세법 제55조·제143조 · 국세청고시 제2026-14호</p>
+
+        <div class="big">
+          <span class="big-label" id="out-refund-label">환급 예상액</span>
+          <strong id="out-refund">—</strong>
+          <span class="chip" id="out-mode-chip">—</span>
+        </div>
+
+        <div class="status" id="st-income">
+          <span class="dot"></span>
+          <span><span id="st-income-text">—</span><small id="st-income-sub">—</small></span>
+        </div>
+
+        <div class="rows">
+          <div class="row"><span class="k">수입금액</span><span class="v" id="out-income">—</span></div>
+          <div class="row"><span class="k">필요경비 (적용 경비율)</span><span class="v" id="out-expense">—</span></div>
+          <div class="row row--hl"><span class="k">사업소득금액</span><span class="v" id="out-biz-income">—</span></div>
+          <div class="row"><span class="k">인적공제 (본인 포함)</span><span class="v" id="out-personal">—</span></div>
+          <div class="row"><span class="k">국민연금 보험료 공제</span><span class="v" id="out-pension">—</span></div>
+          <div class="row row--hl"><span class="k">과세표준</span><span class="v" id="out-taxbase">—</span></div>
+          <div class="row"><span class="k">적용 세율</span><span class="v" id="out-rate">—</span></div>
+          <div class="row"><span class="k">산출세액</span><span class="v" id="out-calc">—</span></div>
+          <div class="row"><span class="k">표준세액공제</span><span class="v" id="out-credit">—</span></div>
+          <div class="row"><span class="k">결정세액 (소득세)</span><span class="v" id="out-det">—</span></div>
+          <div class="row"><span class="k">지방소득세 (10%)</span><span class="v" id="out-local">—</span></div>
+          <div class="row"><span class="k">총 세액 (소득세 + 지방소득세)</span><span class="v" id="out-total-tax">—</span></div>
+          <div class="row"><span class="k">기납부 3.3%</span><span class="v" id="out-withheld">—</span></div>
+          <div class="row row--hl"><span class="k" id="out-refund-row-k">환급(+) / 추가납부(−)</span><span class="v" id="out-refund-row">—</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>수입금액별 3.3% 환급·추가납부 (현재 업종·공제 조건)</caption>
+            <thead><tr><th scope="col">수입금액</th><th scope="col">사업소득금액</th><th scope="col">총 세액</th><th scope="col">기납부 3.3%</th><th scope="col">환급(+) / 납부(−)</th></tr></thead>
+            <tbody id="out-refund-table"></tbody>
+          </table>
+        </div>
+
+        <p class="note" id="out-income-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 패널 2: 부가세 간이 vs 일반 ================= -->
+  <section class="panel" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>매출·매입·업종 입력</h2>
+        <p class="sub">금액은 모두 <strong>부가세가 포함된 공급대가</strong>로 넣어 주세요. 간이과세자는 받은 돈 전체(공급대가)에 부가가치율을 곱합니다.</p>
+
+        <div class="presets" id="presets-vat" role="group" aria-label="예시 불러오기">
+          <button type="button" data-preset="food">음식점 6,000만 · 매입 2,000만</button>
+          <button type="button" data-preset="retail">소매 8,000만 · 매입 3,000만</button>
+          <button type="button" data-preset="it">IT 프리랜서 5,000만 · 매입 500만</button>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">연 매출 (공급대가) <span class="hint">부가세 포함</span></span>
+            <span class="input-wrap"><input id="in-vat-sales" data-num inputmode="numeric" value="60,000,000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">연 매입 (공급대가) <span class="hint">부가세 포함 · 세금계산서·카드</span></span>
+            <span class="input-wrap"><input id="in-vat-buy" data-num inputmode="numeric" value="20,000,000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">업종별 부가가치율</span>
+            <select id="sel-vat-rate">
+              <option value="15" selected>소매업·재생용 재료 수집 판매업·음식점업 — 15%</option>
+              <option value="20">제조업·농업·임업·어업·소화물 전문 운송업 — 20%</option>
+              <option value="25">숙박업 — 25%</option>
+              <option value="30">건설업·운수·창고업·정보통신업·그 밖의 서비스업 — 30%</option>
+              <option value="40">금융·보험, 전문·과학·기술, 사업지원·임대, 부동산 관련·임대업 — 40%</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">카드·현금영수증 매출 <span class="hint">공급대가 · 발행세액공제 1.3%</span></span>
+            <span class="input-wrap"><input id="in-vat-card" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <p class="seg-note">간이과세 적용 기준은 직전 연도 공급대가 1억 400만 원 미만(부동산임대업·과세유흥장소는 4,800만 원)이며, 해당 과세기간 공급대가 4,800만 원 미만이면 납부의무가 면제됩니다(신고는 해야 함).</p>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>간이과세 vs 일반과세</h2>
+        <p class="sub">부가가치세법 제61조·제63조·제69조 · 시행령 제111조</p>
+
+        <div class="big">
+          <span class="big-label" id="out-vat-label">유리한 과세유형</span>
+          <strong id="out-vat-diff">—</strong>
+          <span class="chip" id="out-vat-chip">—</span>
+        </div>
+
+        <div class="status" id="st-vat">
+          <span class="dot"></span>
+          <span><span id="st-vat-text">—</span><small id="st-vat-sub">—</small></span>
+        </div>
+
+        <div class="rows">
+          <div class="row"><span class="k">매출 공급대가</span><span class="v" id="out-v-sales">—</span></div>
+          <div class="row"><span class="k">매출세액 (일반 · 공급대가 ÷ 11)</span><span class="v" id="out-v-salesvat">—</span></div>
+          <div class="row"><span class="k">매입세액 (일반 · 공급대가 ÷ 11)</span><span class="v" id="out-v-buyvat">—</span></div>
+          <div class="row row--hl"><span class="k">일반과세 납부세액</span><span class="v" id="out-v-general">—</span></div>
+          <div class="row"><span class="k">간이과세 산출세액 (공급대가 × 부가가치율 × 10%)</span><span class="v" id="out-v-gross">—</span></div>
+          <div class="row"><span class="k">매입 공제세액 (매입 공급대가 × 0.5%)</span><span class="v" id="out-v-purchase">—</span></div>
+          <div class="row"><span class="k">카드·현금영수증 발행세액공제 (1.3% · 연 1,000만 한도)</span><span class="v" id="out-v-card">—</span></div>
+          <div class="row row--hl"><span class="k">간이과세 납부세액</span><span class="v" id="out-v-simple">—</span></div>
+          <div class="row"><span class="k">차이 (일반 − 간이)</span><span class="v" id="out-v-diff">—</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>간이과세 업종별 부가가치율 (2021.7.1 이후 공급분)</caption>
+            <thead><tr><th scope="col">업종</th><th scope="col">부가가치율</th><th scope="col">실효세율</th><th scope="col">매출 6,000만 원 산출세액</th></tr></thead>
+            <tbody id="out-vat-rate-table"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>매출 규모별 일반과세 vs 간이과세 납부세액 (현재 매입·카드 비율 반영)</caption>
+            <thead><tr><th scope="col">연 매출(공급대가)</th><th scope="col">일반과세</th><th scope="col">간이과세</th><th scope="col">유리한 쪽</th></tr></thead>
+            <tbody id="out-vat-sales-table"></tbody>
+          </table>
+        </div>
+
+        <p class="note" id="out-vat-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 패널 3: 경비율 표 ================= -->
+  <section class="panel" id="panel-rates" role="tabpanel" aria-labelledby="tab-rates">
+    <div class="card">
+      <h2>인적용역(940) 경비율 — 2025년 귀속</h2>
+      <p class="sub">국세청고시 제2026-14호(2026.3.30) · 단순경비율 기본율·초과율과 기준경비율(%)</p>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <caption>프리랜서·인적용역 업종코드별 경비율 (2025년 귀속, 2026년 5월 신고)</caption>
+          <thead><tr><th scope="col">업종코드</th><th scope="col">업종명</th><th scope="col">단순 기본율</th><th scope="col">단순 초과율</th><th scope="col">기준경비율</th></tr></thead>
+          <tbody>
+            <tr><td>940100</td><td>작가</td><td>58.7%</td><td>42.2%</td><td>7.2%</td></tr>
+            <tr><td>940200</td><td>화가 및 관련예술가</td><td>68.0%</td><td>55.2%</td><td>16.6%</td></tr>
+            <tr><td>940301</td><td>작곡가</td><td>49.7%</td><td>29.6%</td><td>5.8%</td></tr>
+            <tr><td>940302</td><td>배우 등</td><td>29.0%</td><td>10.6%</td><td>5.9%</td></tr>
+            <tr><td>940303</td><td>모델</td><td>40.9%</td><td>17.3%</td><td>10.0%</td></tr>
+            <tr><td>940304</td><td>가수</td><td>13.5%</td><td>4.2%</td><td>5.7%</td></tr>
+            <tr><td>940305</td><td>성악가 등</td><td>61.6%</td><td>46.2%</td><td>26.6%</td></tr>
+            <tr><td>940306</td><td>1인미디어콘텐츠창작자</td><td>64.1%</td><td>49.7%</td><td>12.1%</td></tr>
+            <tr><td>940500</td><td>연예보조서비스</td><td>70.9%</td><td>59.3%</td><td>16.2%</td></tr>
+            <tr><td>940600</td><td>자문, 감독, 지도료, 고문료</td><td>58.4%</td><td>41.8%</td><td>7.6%</td></tr>
+            <tr><td>940901</td><td>바둑기사</td><td>62.6%</td><td>47.6%</td><td>16.9%</td></tr>
+            <tr><td>940902</td><td>꽃꽂이 및 요리교사</td><td>81.8%</td><td>74.5%</td><td>22.3%</td></tr>
+            <tr><td>940903</td><td>재단사 및 학원강사</td><td>61.7%</td><td>46.4%</td><td>15.4%</td></tr>
+            <tr><td>940904</td><td>직업운동가</td><td>54.5%</td><td>36.3%</td><td>15.7%</td></tr>
+            <tr><td>940905</td><td>유흥접객원 및 댄서</td><td>61.7%</td><td>46.4%</td><td>23.5%</td></tr>
+            <tr><td>940906</td><td>보험설계사</td><td>77.6%</td><td>68.6%</td><td>28.5%</td></tr>
+            <tr><td>940907</td><td>음료품배달원</td><td>80.0%</td><td>72.0%</td><td>34.7%</td></tr>
+            <tr><td>940908</td><td>서적 및 화장품외판원</td><td>75.0%</td><td>65.0%</td><td>19.9%</td></tr>
+            <tr><td>940909</td><td>컴퓨터프로그래머</td><td>64.1%</td><td>49.7%</td><td>17.4%</td></tr>
+            <tr><td>940910</td><td>다단계판매원의 후원수당</td><td>67.8%</td><td>54.9%</td><td>14.1%</td></tr>
+            <tr><td>940911</td><td>기타 모집수당, 채권회수수당</td><td>67.7%</td><td>54.8%</td><td>15.8%</td></tr>
+            <tr><td>940912</td><td>개인간병인</td><td>80.2%</td><td>72.3%</td><td>34.0%</td></tr>
+            <tr><td>940913</td><td>대리운전기사</td><td>73.7%</td><td>63.2%</td><td>32.2%</td></tr>
+            <tr><td>940914</td><td>골프장캐디</td><td>74.3%</td><td>64.0%</td><td>20.9%</td></tr>
+            <tr><td>940915</td><td>목욕관리사</td><td>78.2%</td><td>69.5%</td><td>39.7%</td></tr>
+            <tr><td>940916</td><td>행사도우미</td><td>69.8%</td><td>57.7%</td><td>15.5%</td></tr>
+            <tr><td>940917</td><td>심부름용역원</td><td>71.5%</td><td>60.1%</td><td>25.6%</td></tr>
+            <tr><td>940918</td><td>퀵서비스배달원</td><td>79.4%</td><td>71.2%</td><td>19.8%</td></tr>
+            <tr><td>940919</td><td>이삿짐운반원</td><td>74.2%</td><td>63.9%</td><td>27.6%</td></tr>
+            <tr><td>940920</td><td>학습지방문강사</td><td>75.0%</td><td>65.0%</td><td>31.5%</td></tr>
+            <tr><td>940921</td><td>교육교구방문강사</td><td>75.6%</td><td>65.8%</td><td>28.6%</td></tr>
+            <tr><td>940922</td><td>대여제품방문점검원</td><td>75.0%</td><td>65.0%</td><td>29.9%</td></tr>
+            <tr><td>940923</td><td>대출모집인</td><td>67.5%</td><td>54.5%</td><td>28.6%</td></tr>
+            <tr><td>940924</td><td>신용카드회원모집인</td><td>71.3%</td><td>59.8%</td><td>29.2%</td></tr>
+            <tr><td>940925</td><td>방과후강사</td><td>69.3%</td><td>57.0%</td><td>19.3%</td></tr>
+            <tr><td>940926</td><td>소프트웨어프리랜서</td><td>64.4%</td><td>50.2%</td><td>20.9%</td></tr>
+            <tr><td>940927</td><td>관광통역안내사</td><td>64.1%</td><td>49.7%</td><td>17.0%</td></tr>
+            <tr><td>940928</td><td>어린이통학버스기사</td><td>72.4%</td><td>61.4%</td><td>19.8%</td></tr>
+            <tr><td>940929</td><td>중고자동차판매원</td><td>75.0%</td><td>65.0%</td><td>24.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>읽는 법</strong> — 940으로 시작하는 인적용역 업종은 수입 4,000만 원까지는 단순경비율 <strong>기본율</strong>, 4,000만 원을 넘는 부분은 더 낮은 <strong>초과율</strong>을 적용합니다(국세청고시 제2026-14호 제4조). 기준경비율로 신고하면 증빙 있는 주요경비(매입·임차료·인건비)에 수입금액 × 기준경비율을 더한 금액만 경비로 인정하고, 기준경비율 소득금액이 단순경비율 소득금액의 <strong>2.8배</strong>를 넘으면 2.8배까지만 인정합니다. 2026년 귀속(2027년 5월 신고) 경비율은 2027년 3월경 새로 고시되므로 그때 새 값을 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 해설 ================= -->
+  <section class="card prose" style="margin-top:18px;">
+    <h2>계산 근거 · 제도 해설</h2>
+
+    <h3>1. 3.3% 원천징수는 미리 낸 세금</h3>
+    <p>회사·플랫폼이 프리랜서 용역비를 지급할 때 떼는 3.3%는 <strong>사업소득 원천징수세율 3% + 지방소득세 0.3%</strong>입니다. 1년 동안 미리 걷어 간 세금이므로, 다음 해 5월 종합소득세 신고에서 실제 세액(소득세 + 지방소득세)과 비교해 많이 냈으면 <strong>환급</strong>, 적게 냈으면 <strong>추가 납부</strong>합니다.</p>
+    <span class="formula">환급(+) / 추가납부(−) = 기납부 3.3% − 결정세액 × 1.1(지방소득세 포함)</span>
+    <p>원천징수 3.3%는 수입 전체에 매기지만, 종합소득세는 수입에서 <strong>필요경비</strong>를 빼고 <strong>인적공제</strong> 등을 뺀 과세표준에 세율(6~45%)을 곱합니다. 그래서 수입이 작고 경비율이 높은 프리랜서일수록 환급이 커지는 경우가 많습니다.</p>
+
+    <h3>2. 단순경비율과 기준경비율</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>프리랜서(인적용역) 경비율 적용 기준</caption>
+        <thead><tr><th scope="col">직전 연도(2024년) 수입</th><th scope="col">해당 연도(2025년) 수입</th><th scope="col">적용 경비율</th><th scope="col">장부 의무</th></tr></thead>
+        <tbody>
+          <tr><td>신규 사업자</td><td>7,500만 원 미만</td><td>단순경비율</td><td>간편장부</td></tr>
+          <tr><td>3,600만 원 미만</td><td>7,500만 원 미만</td><td>단순경비율</td><td>간편장부</td></tr>
+          <tr><td>3,600만 원 이상 7,500만 원 미만</td><td>관계없음</td><td>기준경비율</td><td>간편장부</td></tr>
+          <tr><td>7,500만 원 이상</td><td>관계없음</td><td>기준경비율(1/2)</td><td>복식부기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>단순경비율은 수입금액에 업종별 비율을 곱해 경비로 인정합니다(인적용역은 4,000만 원 초과분에 초과율). 기준경비율은 증빙 있는 <strong>주요경비</strong>와 수입금액 × 기준경비율만 경비로 보고, 기준경비율 소득금액이 단순경비율 소득금액의 2.8배를 넘으면 2.8배까지만 인정합니다(시행령 제143조). 단순경비율을 쓸 수 있는지는 <strong>직전 연도 수입</strong>으로 정하므로, 수입이 늘어난 다음 해에는 기준경비율로 바뀔 수 있습니다. 그때는 영수증·세금계산서를 모아 간편장부로 실제 경비를 정리하는 것이 유리한 경우가 많습니다.</p>
+
+    <h3>3. 인적공제·세액공제</h3>
+    <p><strong>기본공제</strong>는 본인 150만 원, 배우자·부양가족은 1명당 150만 원(소득 요건 충족 시)입니다. 사업소득만 있는 경우 본인이 낸 <strong>국민연금보험료</strong> 전액을 소득공제합니다. 산출세액에서 <strong>표준세액공제 7만 원</strong>을 빼는데, 자녀세액공제·연금계좌세액공제 등 다른 세액공제를 받으면 표준세액공제는 받을 수 없습니다. 이 계산기는 추가공제(경로우대·장애인), 자녀세액공제, 기부금, 다른 소득(근로·이자·배당) 합산, 중간예납은 반영하지 않습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>종합소득세 기본세율 (2026년)</caption>
+        <thead><tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr></thead>
+        <tbody>
+          <tr><td>1,400만 원 이하</td><td>6%</td><td>—</td></tr>
+          <tr><td>5,000만 원 이하</td><td>15%</td><td>126만 원</td></tr>
+          <tr><td>8,800만 원 이하</td><td>24%</td><td>576만 원</td></tr>
+          <tr><td>1억 5,000만 원 이하</td><td>35%</td><td>1,544만 원</td></tr>
+          <tr><td>3억 원 이하</td><td>38%</td><td>1,994만 원</td></tr>
+          <tr><td>5억 원 이하</td><td>40%</td><td>2,594만 원</td></tr>
+          <tr><td>10억 원 이하</td><td>42%</td><td>3,594만 원</td></tr>
+          <tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. 부가세 — 간이과세와 일반과세</h3>
+    <span class="formula">일반과세 납부세액 = 매출세액(매출 공급대가 ÷ 11) − 매입세액(매입 공급대가 ÷ 11)</span>
+    <span class="formula">간이과세 납부세액 = 공급대가 × 업종별 부가가치율 × 10% − 매입 공급대가 × 0.5% − 카드·현금영수증 발행세액공제</span>
+    <p><strong>간이과세자</strong>는 직전 연도 공급대가(부가세 포함)가 1억 400만 원 미만인 개인사업자입니다(부동산임대업·과세유흥장소는 4,800만 원 미만). 매출 전체에 업종별 부가가치율(15~40%)과 10%를 곱해 계산하므로 실효세율이 1.5~4%로 낮지만, 매입세액은 전액 공제되지 않고 매입 공급대가의 0.5%만 공제됩니다. 공제가 세액을 넘어도 환급되지 않고, 해당 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제됩니다(신고 의무는 남음).</p>
+    <p>반대로 매입이 많아 낼 부가세가 적거나 환급을 받아야 하는 해, 연 매출이 1억 400만 원을 넘는 해에는 <strong>일반과세자</strong>가 유리할 수 있습니다. 간이과세자는 세금계산서 발급에 제한이 있고(직전 연도 4,800만 원 미만이거나 신규 사업자는 발급 불가), 거래처가 세금계산서를 요구하는 B2B 프리랜서는 일반과세가 선택되기도 합니다.</p>
+
+    <h3>5. 자주 묻는 질문</h3>
+    <details>
+      <summary>3.3%를 뗐는데 왜 추가로 세금을 내나요?</summary>
+      <div class="body"><p>3.3%는 경비·공제를 전혀 반영하지 않고 수입 전체에 매긴 금액입니다. 수입이 커지면 경비율(특히 기준경비율)로 인정되는 경비 비중이 작아져 실제 세율이 3.3%보다 높아지고, 그 차이만큼 5월에 추가 납부하게 됩니다. 반대로 수입이 작거나 공제가 많으면 3.3%보다 실제 세액이 적어 환급됩니다.</p></div>
+    </details>
+    <details>
+      <summary>단순경비율과 기준경비율 중 무엇을 써야 하나요?</summary>
+      <div class="body"><p>본인이 고를 수 있는 것이 아닙니다. 신규 사업자이거나 직전 연도 수입이 3,600만 원 미만이면서 해당 연도 수입이 7,500만 원 미만이면 단순경비율, 그 외에는 기준경비율입니다. 정확한 적용 경비율은 홈택스 ‘종합소득세 신고 → 신고도움서비스 → 기장의무·추계신고 시 적용경비율’에서 확인할 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary>프리랜서도 부가세를 신고해야 하나요?</summary>
+      <div class="body"><p>사업자등록이 된 프리랜서(개인사업자)는 부가세 신고 대상입니다. 간이과세자는 1년에 한 번(다음 해 1월 25일), 일반과세자는 연 2회(1월·7월 25일) 확정신고합니다. 다만 3.3%만 떼고 사업자등록 없이 일한 경우라면 소득세는 신고하되 부가세는 별도 확인이 필요합니다.</p></div>
+    </details>
+    <details>
+      <summary>카드 발행세액공제는 얼마까지 받나요?</summary>
+      <div class="body"><p>간이과세자가 카드·현금영수증 발행분에 대해 공제율(1.3%, 2026년 말까지)을 곱해 연 1,000만 원 한도로 받는 공제입니다. 발행 금액과 한도는 적용 기간·정책에 따라 바뀔 수 있으니 신고 전 제도를 확인하세요. 이 계산기에서는 매출 중 카드·현금영수증 매출을 넣으면 자동 반영됩니다.</p></div>
+    </details>
+    <details>
+      <summary>직전 연도에 수입이 없었는데 작년에 1억을 벌었어요.</summary>
+      <div class="body"><p>단순경비율은 직전 연도 수입이 3,600만 원 미만이고 <strong>해당 연도(신고 대상) 수입이 7,500만 원 미만</strong>일 때만 쓸 수 있습니다. 해당 연도 수입이 7,500만 원을 넘으면 기준경비율 대상이고, 장부 없이 추계신고하면 기준경비율의 1/2만 인정되며, 직전 연도 수입이 7,500만 원 이상이면 복식부기 의무 대상이 됩니다. 이 계산기의 ‘자동 판정’은 이 기준을 안내만 하고 세액은 기준경비율로 계산하니, 복식부기·가산세는 세무 전문가에게 확인하세요.</p></div>
+    </details>
+    <details>
+      <summary>국민연금·건강보험료도 소득공제되나요?</summary>
+      <div class="body"><p>사업소득자가 부담한 국민연금보험료는 전액 소득공제됩니다(‘국민연금 연 납부액’에 입력). 건강보험료는 소득공제 대상이 아니며 보험료 세액공제(의료비·보험료) 등에 해당하지 않습니다. 노란우산공제·연금저축·IRP 납입액은 별도 소득공제 또는 세액공제 대상이므로 홈택스 신고 화면에서 함께 확인하세요.</p></div>
+    </details>
+  </section>
+
+  <section class="card prose" style="margin-top:14px;">
+    <h2>한계와 면책</h2>
+    <p>이 계산기는 공개된 세법·국세청 고시(2025년 귀속 경비율, 국세청고시 제2026-14호)를 바탕으로 한 <strong>추정</strong>입니다. 사업소득(인적용역)만 있고 장부 없이 경비율로 신고하는 경우를 전제로 하며, 다른 소득과의 합산, 부녀자·한부모 등 추가공제, 자녀·연금계좌 세액공제, 기부금, 중간예납, 무기장가산세, 복식부기 의무는 반영하지 않습니다. 실제 세액은 홈택스 신고 화면과 세무 전문가 확인을 받으세요.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 이 페이지는 참고용 계산기이며 세무 자문이 아닙니다. 경비율·세율·부가가치율은 국세청 고시와 법령 개정에 따라 달라질 수 있습니다. 신고 전 홈택스와 세무 전문가 확인을 받으세요.
+    </p>
+    <div class="meta">
+      <span>© 2026 프리랜서·사업자 세금 계산기 · 3.3% 환급 · 단순·기준경비율 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a></span>
+      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a></span>
+    </div>
+    <div class="links">
+      함께 쓰는 계산기 — <a href="https://yunhaer.com/" rel="noopener">전체 20종 도구 모음</a> · <a href="https://yunhaer.com/stock-calc/" rel="noopener">주식 평단가·양도세</a> · <a href="https://yunhaer.com/dilution-sim/" rel="noopener">CB·유상증자 희석</a> · <a href="https://yunhaer.com/kosdaq-risk-calc/" rel="noopener">코스닥 리스크</a> · <a href="https://yunhaer.com/dividend-etf-calc/" rel="noopener">월배당 ETF·건보료</a> · <a href="https://yunhaer.com/jeonse-safety-calc/" rel="noopener">전월세 전환율·깡통전세</a> · <a href="https://yunhaer.com/loan-switch-calc/" rel="noopener">대출 갈아타기·중도상환수수료</a> · <a href="https://yunhaer.com/real-estate-tax-calc/" rel="noopener">부동산 양도세·취득세</a> · <a href="https://yunhaer.com/pension-timing-calc/" rel="noopener">국민연금 조기·연기 수령</a> · <a href="https://yunhaer.com/health-tax-break-even/" rel="noopener">건보료·종소세 손익분기</a> · <a href="https://yunhaer.com/salary-severance-kit/" rel="noopener">연봉 실수령·퇴직금·실업급여</a> · <a href="https://yunhaer.com/year-end-tax-calc/" rel="noopener">연말정산 카드공제·황금비율</a> · <a href="https://yunhaer.com/gift-tax-calc/" rel="noopener">증여세·차용증 면제 한도</a> · <a href="https://yunhaer.com/seller-margin-calc/" rel="noopener">셀러 마진율·손익분기 ROAS</a> · <a href="https://yunhaer.com/legal-claims-kit/" rel="noopener">미수금·인지대·내용증명</a> · <a href="https://yunhaer.com/image-tools/" rel="noopener">이미지 압축·리사이즈</a> · <a href="https://yunhaer.com/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> · <a href="https://yunhaer.com/pdf-tools/" rel="noopener">PDF 보안 도구</a> · <a href="https://yunhaer.com/thumb-maker/" rel="noopener">썸네일 제작기</a> · <a href="https://yunhaer.com/qr-studio/" rel="noopener">QR 코드 스튜디오</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 계산 로직 (UI와 분리) ================= */
+  /* CORE:START */
+  var YEAR = 2026;
+  /* 2025년 귀속 인적용역(940) 경비율 — 국세청고시 제2026-14호 (기본율, 초과율, 기준경비율 %) */
+  var CODES = [
+    ["940100", "작가", 58.7, 42.2, 7.2],
+    ["940200", "화가 및 관련예술가", 68.0, 55.2, 16.6],
+    ["940301", "작곡가", 49.7, 29.6, 5.8],
+    ["940302", "배우 등", 29.0, 10.6, 5.9],
+    ["940303", "모델", 40.9, 17.3, 10.0],
+    ["940304", "가수", 13.5, 4.2, 5.7],
+    ["940305", "성악가 등", 61.6, 46.2, 26.6],
+    ["940306", "1인미디어콘텐츠창작자", 64.1, 49.7, 12.1],
+    ["940500", "연예보조서비스", 70.9, 59.3, 16.2],
+    ["940600", "자문, 감독, 지도료, 고문료", 58.4, 41.8, 7.6],
+    ["940901", "바둑기사", 62.6, 47.6, 16.9],
+    ["940902", "꽃꽂이 및 요리교사", 81.8, 74.5, 22.3],
+    ["940903", "재단사 및 학원강사", 61.7, 46.4, 15.4],
+    ["940904", "직업운동가", 54.5, 36.3, 15.7],
+    ["940905", "유흥접객원 및 댄서", 61.7, 46.4, 23.5],
+    ["940906", "보험설계사", 77.6, 68.6, 28.5],
+    ["940907", "음료품배달원", 80.0, 72.0, 34.7],
+    ["940908", "서적 및 화장품외판원", 75.0, 65.0, 19.9],
+    ["940909", "컴퓨터프로그래머", 64.1, 49.7, 17.4],
+    ["940910", "다단계판매원의 후원수당", 67.8, 54.9, 14.1],
+    ["940911", "기타 모집수당, 채권회수수당", 67.7, 54.8, 15.8],
+    ["940912", "개인간병인", 80.2, 72.3, 34.0],
+    ["940913", "대리운전기사", 73.7, 63.2, 32.2],
+    ["940914", "골프장캐디", 74.3, 64.0, 20.9],
+    ["940915", "목욕관리사", 78.2, 69.5, 39.7],
+    ["940916", "행사도우미", 69.8, 57.7, 15.5],
+    ["940917", "심부름용역원", 71.5, 60.1, 25.6],
+    ["940918", "퀵서비스배달원", 79.4, 71.2, 19.8],
+    ["940919", "이삿짐운반원", 74.2, 63.9, 27.6],
+    ["940920", "학습지방문강사", 75.0, 65.0, 31.5],
+    ["940921", "교육교구방문강사", 75.6, 65.8, 28.6],
+    ["940922", "대여제품방문점검원", 75.0, 65.0, 29.9],
+    ["940923", "대출모집인", 67.5, 54.5, 28.6],
+    ["940924", "신용카드회원모집인", 71.3, 59.8, 29.2],
+    ["940925", "방과후강사", 69.3, 57.0, 19.3],
+    ["940926", "소프트웨어프리랜서", 64.4, 50.2, 20.9],
+    ["940927", "관광통역안내사", 64.1, 49.7, 17.0],
+    ["940928", "어린이통학버스기사", 72.4, 61.4, 19.8],
+    ["940929", "중고자동차판매원", 75.0, 65.0, 24.2]
+  ];
+  var INCOME_BRACKETS = [
+    [14000000, 0.06, 0], [50000000, 0.15, 1260000], [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000], [300000000, 0.38, 19940000], [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000], [Infinity, 0.45, 65940000]
+  ];
+  var PERSONAL_DED = 1500000;       /* 1명당 기본공제 */
+  var STANDARD_CREDIT = 70000;      /* 표준세액공제 */
+  var SIMPLE_SPLIT = 40000000;      /* 인적용역 단순경비율 초과율 기준 4,000만 원 */
+  var SIMPLE_PREV_LIMIT = 36000000; /* 직전 연도 수입 3,600만 원 미만 */
+  var SIMPLE_THIS_LIMIT = 75000000; /* 해당 연도 수입 7,500만 원 미만 */
+  var VAT_VALUE_RATES = [15, 20, 25, 30, 40];
+
+  function findCode(code) {
+    for (var i = 0; i < CODES.length; i++) if (CODES[i][0] === code) return CODES[i];
+    return CODES[18]; /* 940909 컴퓨터프로그래머 */
+  }
+  function incomeBracket(base) {
+    for (var i = 0; i < INCOME_BRACKETS.length; i++) {
+      if (base <= INCOME_BRACKETS[i][0]) return { rate: INCOME_BRACKETS[i][1], deduct: INCOME_BRACKETS[i][2] };
+    }
+    return { rate: 0.45, deduct: 65940000 };
+  }
+  function simpleExpense(income, basic, excess) {
+    income = Math.max(0, income);
+    var first = Math.min(income, SIMPLE_SPLIT) * basic / 100;
+    var over = Math.max(0, income - SIMPLE_SPLIT) * excess / 100;
+    return first + over;
+  }
+  /* 적용 경비율 자동 판정: simple / standard / book(복식부기 의무) */
+  function pickMode(prevIncome, isNew, income) {
+    if (income >= SIMPLE_THIS_LIMIT) return "standard";
+    if (isNew) return "simple";
+    if (prevIncome < SIMPLE_PREV_LIMIT) return "simple";
+    if (prevIncome >= SIMPLE_THIS_LIMIT) return "book";
+    return "standard";
+  }
+
+  function freelancerTax(o) {
+    var c = o.code && o.code.length ? o.code : findCode(o.codeId);
+    var income = Math.max(0, o.income || 0);
+    var simpleExp = Math.round(simpleExpense(income, c[2], c[3]));
+    var simpleIncome = Math.max(0, income - simpleExp);
+    var major = Math.max(0, o.major || 0);
+    var stdRawExp = major + income * c[4] / 100;
+    var stdRawIncome = Math.max(0, Math.round(income - stdRawExp));
+    var cap = Math.floor(simpleIncome * 2.8);
+    var stdIncome = Math.min(stdRawIncome, cap);
+    var autoMode = pickMode(o.prevIncome || 0, !!o.isNew, income);
+    var mode = o.force && o.force !== "auto" ? o.force : autoMode;
+    if (mode === "book") mode = "standard";
+    var bizIncome = mode === "simple" ? simpleIncome : stdIncome;
+    var expense = income - bizIncome;
+    var dependents = Math.max(0, o.dependents || 0);
+    var personal = PERSONAL_DED * (1 + dependents);
+    var pension = Math.min(Math.max(0, o.pension || 0), Math.max(0, bizIncome));
+    var taxable = Math.max(0, bizIncome - personal - pension);
+    var b = incomeBracket(taxable);
+    var calc = taxable > 0 ? Math.max(0, Math.round(taxable * b.rate - b.deduct)) : 0;
+    var credit = Math.min(STANDARD_CREDIT, calc);
+    var det = Math.max(0, calc - credit);
+    var local = Math.floor(det / 10);
+    var totalTax = det + local;
+    var withheldFed = o.withhold === false ? 0 : Math.floor(income * 0.03);
+    var withheldLocal = o.withhold === false ? 0 : Math.floor(income * 0.003);
+    var withheld = withheldFed + withheldLocal;
+    var refund = withheld - totalTax;
+    return {
+      income: income, code: c, mode: mode, autoMode: autoMode, isBook: autoMode === "book",
+      simpleExp: simpleExp, simpleIncome: simpleIncome, stdExp: income - stdIncome,
+      stdIncomeRaw: stdRawIncome, stdCap: cap, stdIncome: stdIncome, bizIncome: bizIncome,
+      expense: expense, personal: personal, pension: pension, taxable: taxable,
+      rate: b.rate, deduct: b.deduct, calc: calc, credit: credit, det: det, local: local,
+      totalTax: totalTax, withheld: withheld, refund: refund,
+      effRate: income > 0 ? totalTax / income : 0
+    };
+  }
+
+  /* 부가세: 간이과세 vs 일반과세 */
+  function vatCompare(o) {
+    var sales = Math.max(0, o.sales || 0);
+    var buy = Math.max(0, o.buy || 0);
+    var card = Math.min(sales, Math.max(0, o.card || 0));
+    var supply = sales / 1.1;
+    var salesVat = Math.round(sales - supply);
+    var buySupply = buy / 1.1;
+    var buyVat = Math.round(buy - buySupply);
+    var general = Math.max(0, salesVat - buyVat);
+    var vr = (o.valueRate || 15) / 100;
+    var gross = Math.round(sales * vr * 0.10);
+    var purchaseCredit = Math.round(buy * 0.005);
+    var cardCredit = Math.min(Math.round(card * 0.013), 10000000);
+    var credits = purchaseCredit + cardCredit;
+    var simpleCalc = Math.max(0, gross - credits);
+    var simpleExempt = sales < 48000000;
+    var simple = simpleExempt ? 0 : simpleCalc;
+    var eligibleSimple = sales < 104000000;
+    return {
+      sales: sales, buy: buy, card: card, supply: supply, salesVat: salesVat, buySupply: buySupply,
+      buyVat: buyVat, general: general, valueRate: vr * 100, gross: gross,
+      purchaseCredit: purchaseCredit, cardCredit: cardCredit, credits: credits,
+      simpleCalc: simpleCalc, simpleExempt: simpleExempt, eligibleSimple: eligibleSimple,
+      simple: simple, diff: general - simple
+    };
+  }
+  /* CORE:END */
+
+  /* ================= 화면 ================= */
+  var $ = function (id) { return document.getElementById(id); };
+  function comma(n) {
+    var v = Math.round((n || 0) * 100) / 100;
+    var p = String(v).split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return p.join(".");
+  }
+  function won(n) { return comma(Math.round(n || 0)) + "원"; }
+  function wonShort(n) {
+    n = Math.round(n || 0);
+    var a = Math.abs(n);
+    if (a >= 100000000) return comma(Math.round(n / 1000000) / 100) + "억";
+    if (a >= 10000) return comma(Math.round(n / 10000)) + "만";
+    return comma(n);
+  }
+  function pct(v, d) {
+    d = (d == null ? 2 : d);
+    var f = Math.pow(10, d);
+    return (Math.round((v || 0) * f) / f).toFixed(d) + "%";
+  }
+  function num(el, fallback) {
+    var v = parseFloat(String(el && el.value != null ? el.value : "").replace(/[^0-9.-]/g, ""));
+    return isFinite(v) ? v : (fallback || 0);
+  }
+  function bindMoney(el) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      var raw = el.value.replace(/[^0-9]/g, "");
+      if (raw === "") return;
+      var v = parseInt(raw, 10);
+      if (v > 10000000000000) v = 10000000000000;
+      el.value = comma(v);
+    });
+  }
+  function setStat(id, cls, text, sub) {
+    var el = $(id);
+    if (!el) return;
+    el.className = "status" + (cls ? " status--" + cls : "");
+    var t = $(id + "-text"), s = $(id + "-sub");
+    if (t) t.textContent = text;
+    if (s) s.textContent = sub || "";
+  }
+  function modeName(mode) {
+    return mode === "simple" ? "단순경비율" : "기준경비율";
+  }
+
+  /* ---------- 패널 1: 종합소득세 ---------- */
+  function readIncome() {
+    return {
+      codeId: $("sel-code").value,
+      income: num($("in-income")),
+      prevIncome: num($("in-prev")),
+      isNew: $("chk-new").checked,
+      dependents: parseInt($("sel-dep").value, 10) || 0,
+      pension: num($("in-pension")),
+      major: num($("in-major")),
+      force: $("sel-force").value,
+      withhold: $("chk-withhold").checked
+    };
+  }
+
+  function renderIncome() {
+    var o = readIncome();
+    var r = freelancerTax(o);
+
+    var refunding = r.refund >= 0;
+    $("out-refund-label").textContent = refunding ? "환급 예상액" : "추가 납부액";
+    $("out-refund").textContent = won(Math.abs(r.refund));
+    $("out-mode-chip").textContent = "적용: " + modeName(r.mode) + (o.force === "auto" ? " (자동 판정)" : " (직접 선택)");
+    $("out-income").textContent = won(r.income);
+    $("out-expense").textContent = "−" + won(r.expense) + " (" + modeName(r.mode) + " " + pct(r.income > 0 ? r.expense / r.income * 100 : 0, 1) + ")";
+    $("out-biz-income").textContent = won(r.bizIncome);
+    $("out-personal").textContent = "−" + won(r.personal) + " (" + (o.dependents + 1) + "명)";
+    $("out-pension").textContent = "−" + won(r.pension);
+    $("out-taxbase").textContent = won(r.taxable);
+    $("out-rate").textContent = r.taxable > 0 ? pct(r.rate * 100, 0) + (r.deduct > 0 ? " (누진공제 " + wonShort(r.deduct) + "원)" : "") : "—";
+    $("out-calc").textContent = won(r.calc);
+    $("out-credit").textContent = "−" + won(r.credit);
+    $("out-det").textContent = won(r.det);
+    $("out-local").textContent = won(r.local);
+    $("out-total-tax").textContent = won(r.totalTax);
+    $("out-withheld").textContent = o.withhold ? won(r.withheld) + " (3.3%)" : "원천징수 없음";
+    $("out-refund-row-k").textContent = refunding ? "환급(+) 예상" : "추가 납부(−) 예상";
+    $("out-refund-row").textContent = (refunding ? "+" : "−") + won(Math.abs(r.refund));
+
+    if (refunding) {
+      setStat("st-income", "ok", "환급이 예상됩니다",
+        modeName(r.mode) + " · 사업소득금액 " + wonShort(r.bizIncome) + "원 · 총 세액 " + won(r.totalTax) + " < 기납부 " + won(r.withheld));
+    } else {
+      setStat("st-income", "warn", "추가 납부가 예상됩니다",
+        modeName(r.mode) + " · 총 세액 " + won(r.totalTax) + " > 기납부 " + won(r.withheld) + " · " + won(-r.refund) + " 더 냅니다");
+    }
+
+    /* 모드 판정 보조 안내 */
+    var modeNote = [];
+    if (o.force === "auto") {
+      if (r.isBook) modeNote.push("직전 연도 수입이 7,500만 원 이상이라 복식부기 의무 대상입니다. 장부 없이 추계신고하면 기준경비율의 1/2만 인정되고 무기장가산세가 붙을 수 있어 이 계산은 기준경비율로 참고 계산했습니다.");
+      else if (r.mode === "simple") modeNote.push("신규 사업자이거나 직전 연도 수입 3,600만 원 미만·해당 연도 수입 7,500만 원 미만으로 단순경비율 대상입니다.");
+      else modeNote.push("직전 연도 수입이 3,600만 원 이상이거나 해당 연도 수입이 7,500만 원 이상이라 기준경비율을 적용했습니다.");
+    } else {
+      modeNote.push(modeName(r.mode) + "을 직접 선택해 계산했습니다(실제 적용 경비율은 홈택스에서 확인).");
+    }
+
+    /* 수입금액별 표 */
+    var tb = $("out-refund-table");
+    tb.innerHTML = "";
+    [10000000, 20000000, 30000000, 35000000, 40000000, 50000000, 70000000].forEach(function (inc) {
+      var x = freelancerTax({
+        codeId: o.codeId, income: inc, prevIncome: o.prevIncome, isNew: o.isNew,
+        dependents: o.dependents, pension: Math.min(o.pension, inc), major: o.major,
+        force: o.force, withhold: o.withhold
+      });
+      var tr = document.createElement("tr");
+      if (Math.abs(inc - r.income) < 1000000) tr.className = "is-mark";
+      tr.innerHTML = "<td>" + wonShort(inc) + "원</td><td>" + wonShort(x.bizIncome) + "원</td><td>" + won(x.totalTax) +
+        "</td><td>" + won(x.withheld) + "</td><td>" + (x.refund >= 0 ? "+" : "−") + won(Math.abs(x.refund)) + "</td>";
+      tb.appendChild(tr);
+    });
+
+    var notes = [];
+    notes.push("수입 " + wonShort(r.income) + "원 → 필요경비 " + won(r.expense) + " 차감 후 사업소득금액 " + won(r.bizIncome) + "원.");
+    if (r.mode === "simple") notes.push("단순경비율은 4,000만 원까지 기본율, 초과분은 초과율을 적용했습니다.");
+    if (r.mode === "standard") {
+      var capHit = r.stdIncomeRaw > r.stdCap;
+      notes.push("기준경비율 소득금액 " + won(r.stdIncomeRaw) + "원" + (capHit ? "이 단순경비율 소득금액의 2.8배(" + won(r.stdCap) + "원)를 넘어 상한을 적용했습니다." : "을 적용했습니다."));
+    }
+    notes.push("표준세액공제 " + won(r.credit) + "을 반영했고, 지방소득세는 결정세액의 10%입니다.");
+    $("out-income-note").innerHTML = "<strong>해석</strong> — " + modeNote.join(" ") + " " + notes.join(" ");
+  }
+
+  /* ---------- 패널 2: 부가세 ---------- */
+  function readVat() {
+    return {
+      sales: num($("in-vat-sales")),
+      buy: num($("in-vat-buy")),
+      valueRate: parseFloat($("sel-vat-rate").value) || 15,
+      card: num($("in-vat-card"))
+    };
+  }
+
+  function renderVat() {
+    var o = readVat();
+    var v = vatCompare(o);
+
+    if (v.diff >= 0) {
+      $("out-vat-label").textContent = "간이과세가 유리 — 납부세액 차이";
+      $("out-vat-diff").textContent = won(Math.abs(v.diff));
+      $("out-vat-chip").textContent = "간이 " + won(v.simple) + " vs 일반 " + won(v.general);
+    } else {
+      $("out-vat-label").textContent = "일반과세가 유리 — 납부세액 차이";
+      $("out-vat-diff").textContent = won(Math.abs(v.diff));
+      $("out-vat-chip").textContent = "일반 " + won(v.general) + " vs 간이 " + won(v.simple);
+    }
+    $("out-v-sales").textContent = won(v.sales);
+    $("out-v-salesvat").textContent = won(v.salesVat);
+    $("out-v-buyvat").textContent = won(v.buyVat);
+    $("out-v-general").textContent = won(v.general);
+    $("out-v-gross").textContent = won(v.gross) + " (" + pct(v.valueRate, 0) + " × 10%)";
+    $("out-v-purchase").textContent = "−" + won(v.purchaseCredit);
+    $("out-v-card").textContent = "−" + won(v.cardCredit) + (v.cardCredit >= 10000000 ? " (한도)" : "");
+    $("out-v-simple").textContent = won(v.simple) + (v.simpleExempt ? " (4,800만 미만 납부면제)" : "");
+    $("out-v-diff").textContent = (v.diff >= 0 ? "간이가 " : "일반이 ") + won(Math.abs(v.diff)) + " 적음";
+
+    if (v.simpleExempt) {
+      setStat("st-vat", "ok", "공급대가 4,800만 원 미만 · 간이과세 납부면제",
+        "간이과세자라면 납부할 부가세가 0원입니다(신고 의무는 남음) · 일반과세라면 " + won(v.general));
+    } else if (v.diff > 0) {
+      setStat("st-vat", "ok", "간이과세가 " + won(v.diff) + " 유리합니다",
+        "간이 " + won(v.simple) + " vs 일반 " + won(v.general) + " · 직전 연도 공급대가 1억 400만 원 미만이면 간이과세 대상입니다");
+    } else if (v.diff < 0) {
+      setStat("st-vat", "warn", "일반과세가 " + won(-v.diff) + " 유리합니다",
+        "일반 " + won(v.general) + " vs 간이 " + won(v.simple) + " · 매입세액이 크면 일반과세가 유리할 수 있습니다");
+    } else {
+      setStat("st-vat", "", "두 과세유형 납부세액이 같습니다", "간이 " + won(v.simple) + " = 일반 " + won(v.general));
+    }
+
+    /* 업종별 부가가치율 표 */
+    var tb = $("out-vat-rate-table");
+    tb.innerHTML = "";
+    var names = {
+      15: "소매업·음식점업",
+      20: "제조업·농림어업",
+      25: "숙박업",
+      30: "건설·운수·정보통신·그 밖의 서비스업",
+      40: "금융·전문서비스·부동산임대업"
+    };
+    VAT_VALUE_RATES.forEach(function (rate) {
+      var tr = document.createElement("tr");
+      if (rate === o.valueRate) tr.className = "is-mark";
+      var out = 60000000 * (rate / 100) * 0.10;
+      tr.innerHTML = "<td>" + names[rate] + "</td><td>" + rate + "%</td><td>" + pct(rate * 0.1, 1) + "</td><td>" + won(out) + "</td>";
+      tb.appendChild(tr);
+    });
+
+    /* 매출 규모별 비교 */
+    var tb2 = $("out-vat-sales-table");
+    tb2.innerHTML = "";
+    var buyRatio = v.sales > 0 ? v.buy / v.sales : 0;
+    var cardRatio = v.sales > 0 ? v.card / v.sales : 0;
+    [30000000, 48000000, 60000000, 80000000, 100000000, 105000000].forEach(function (s) {
+      var x = vatCompare({ sales: s, buy: Math.round(s * buyRatio), valueRate: o.valueRate, card: Math.round(s * cardRatio) });
+      var tr = document.createElement("tr");
+      if (Math.abs(s - v.sales) < 1000000) tr.className = "is-mark";
+      var win = x.diff > 0 ? "간이과세" : (x.diff < 0 ? "일반과세" : "동일");
+      tr.innerHTML = "<td>" + wonShort(s) + "원" + (s === 48000000 ? " (납부면제 기준)" : "") + "</td><td>" + won(x.general) +
+        "</td><td>" + won(x.simple) + (x.simpleExempt ? " (면제)" : "") + "</td><td>" + win + "</td>";
+      tb2.appendChild(tr);
+    });
+
+    var notes = [];
+    if (!v.eligibleSimple) notes.push("연 매출(공급대가)이 1억 400만 원 이상이면 간이과세 대상이 아니므로 일반과세를 적용합니다.");
+    if (v.cardCredit >= 10000000) notes.push("카드·현금영수증 발행세액공제는 연 1,000만 원 한도에 걸렸습니다.");
+    notes.push("간이과세는 매입 공제가 매입 공급대가의 0.5%뿐이고 공제가 세액을 넘어도 환급되지 않습니다. 일반과세 매출세액은 공급대가 ÷ 11로 계산했습니다.");
+    $("out-vat-note").innerHTML = "<strong>해석</strong> — " + notes.join(" ");
+  }
+
+  /* ---------- 프리셋 ---------- */
+  function applyPresetIncome(kind) {
+    if (kind === "it") {
+      $("sel-code").value = "940909"; $("in-income").value = comma(30000000); $("in-prev").value = comma(0);
+      $("chk-new").checked = true; $("sel-dep").value = "0"; $("in-pension").value = comma(0); $("in-major").value = comma(0);
+      $("sel-force").value = "auto"; $("chk-withhold").checked = true;
+    } else if (kind === "writer") {
+      $("sel-code").value = "940100"; $("in-income").value = comma(50000000); $("in-prev").value = comma(20000000);
+      $("chk-new").checked = false; $("sel-dep").value = "0"; $("in-pension").value = comma(0); $("in-major").value = comma(0);
+      $("sel-force").value = "auto"; $("chk-withhold").checked = true;
+    } else if (kind === "teacher") {
+      $("sel-code").value = "940903"; $("in-income").value = comma(70000000); $("in-prev").value = comma(40000000);
+      $("chk-new").checked = false; $("sel-dep").value = "0"; $("in-pension").value = comma(0); $("in-major").value = comma(0);
+      $("sel-force").value = "auto"; $("chk-withhold").checked = true;
+    } else {
+      $("sel-code").value = "940306"; $("in-income").value = comma(60000000); $("in-prev").value = comma(0);
+      $("chk-new").checked = true; $("sel-dep").value = "0"; $("in-pension").value = comma(0); $("in-major").value = comma(15000000);
+      $("sel-force").value = "auto"; $("chk-withhold").checked = true;
+    }
+    renderIncome();
+  }
+  function applyPresetVat(kind) {
+    if (kind === "food") {
+      $("in-vat-sales").value = comma(60000000); $("in-vat-buy").value = comma(20000000); $("sel-vat-rate").value = "15"; $("in-vat-card").value = comma(0);
+    } else if (kind === "retail") {
+      $("in-vat-sales").value = comma(80000000); $("in-vat-buy").value = comma(30000000); $("sel-vat-rate").value = "15"; $("in-vat-card").value = comma(0);
+    } else {
+      $("in-vat-sales").value = comma(50000000); $("in-vat-buy").value = comma(5000000); $("sel-vat-rate").value = "30"; $("in-vat-card").value = comma(0);
+    }
+    renderVat();
+  }
+
+  function initTabs() {
+    var tabs = document.querySelectorAll('[role="tab"]');
+    Array.prototype.forEach.call(tabs, function (btn) {
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(tabs, function (b) {
+          var on = b === btn;
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          var panel = document.getElementById(b.getAttribute("aria-controls"));
+          if (panel) panel.classList.toggle("is-active", on);
+        });
+        if (btn.id === "tab-vat") renderVat();
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var list = Array.prototype.slice.call(tabs);
+        var i = list.indexOf(btn);
+        var next = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+        next.focus(); next.click();
+      });
+    });
+  }
+
+  function renderAll() {
+    renderIncome();
+    renderVat();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["in-income", "in-prev", "in-pension", "in-major", "in-vat-sales", "in-vat-buy", "in-vat-card"].forEach(function (id) {
+      var el = $(id);
+      if (el) { bindMoney(el); el.addEventListener("input", renderAll); }
+    });
+    ["sel-code", "sel-force", "sel-dep", "chk-new", "chk-withhold", "sel-vat-rate"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("change", renderAll);
+    });
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-preset");
+        var panel = b.closest ? b.closest(".panel") : null;
+        var pid = panel ? panel.id : "";
+        if (pid === "panel-income") applyPresetIncome(kind);
+        else if (pid === "panel-vat") applyPresetVat(kind);
+      });
+    });
+    initTabs();
+    renderAll();
+  });
+})();
+</script>
+
+</body>
+</html>
